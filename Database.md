@@ -10,3 +10,4 @@ Gorjun database directory is /opt/gorjun/data/db/my.db. If it not exist it will 
 * **Tokens** - store authentication tokens for user sessions. **_Key - token, value bucket with username and date of creation._** 
 * **AuthID** - store AuthID(random string) that user should sign to get token. **_Key - authID, value - username._**
 * **Tags** - another search index that is used to group templates by tags. _**Key - tag, value - template UUIDs**_
+
