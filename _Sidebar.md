@@ -2,7 +2,7 @@
 * [[Home]]
 * [[Authentication]] 
 * [[Nginx cache]]
-* [[Database Structure]]
+* [[Database]]
 
 **API**
 * [[v1]]
