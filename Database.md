@@ -1,6 +1,6 @@
 ![db](https://user-images.githubusercontent.com/5517490/32818664-d029e574-c9ee-11e7-9b86-60ce3121ae9f.png)
 
-Gorjun uses [boltDB](https://github.com/boltdb/bolt). 
+Gorjun uses [boltDB](https://github.com/boltdb/bolt). [Bolt](https://godoc.org/github.com/boltdb/bolt) an embedded key/value database for Go.
 
 * **MyBucket** - store information about all files in Gorjun. _**Here key - is a file UUID.**_ 
 * **Users** - store all users registered in the system. **_Key is a username, the value is a bucket with_** multiple GPG-keys. 
