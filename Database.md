@@ -12,3 +12,23 @@ Gorjun database directory is /opt/gorjun/data/db/my.db. If it not exist it will 
 * **Tags** - another search index that is used to group templates by tags. _**Key - tag, value - template UUIDs**_
 
 **Working with Tokens**
+
+
+1. How to get tokens?
+
+`b := tx.Bucket(tokens).Bucket([]byte(token))`
+
+As you see above **tokens** is bucket that store token as key,  value bucket with username and date of creation. **Token** is key.
+
+2. How to put values?
+
+`b.Put([]byte("name"), []byte(name))`
+
+`b.Put([]byte("date"), now)`
+
+3. How to get date and username for token?
+After assign bucket to `b`, we can get value by keys.
+
+`b.Get([]byte("date"))`
+
+`b.Get([]byte("name"))`
