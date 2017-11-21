@@ -12,7 +12,9 @@ Gorjun database directory is /opt/gorjun/data/db/my.db. If it not exist it will 
 * **Tags** - another search index that is used to group templates by tags. _**Key - tag, value - template UUIDs**_
 
 **Transactions**
+
 `db.Update` - read-write transactions
+
 `db.View` - read-only transactions
 
 **Working with Tokens**
