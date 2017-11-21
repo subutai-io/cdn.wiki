@@ -17,6 +17,9 @@ Gorjun database directory is /opt/gorjun/data/db/my.db. If it not exist it will 
 
 `db.View` - read-only transactions
 
+**Users**
+
+
 **Working with Tokens**
 
 
