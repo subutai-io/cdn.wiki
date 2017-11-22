@@ -21,6 +21,10 @@ Connection timeout of database is 3 seconds.
 
 `db.View` - read-only transactions
 
+**Writing records about file in DB**
+
+Gorjun puts all file information to DB and puts all files to /opt/gorjun/data/files.
+
 **Users**
 
 1. How create bucket to new user?
