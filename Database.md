@@ -27,6 +27,7 @@ Gorjun puts all file information to DB and puts all files to /opt/gorjun/data/fi
 
 1. Associating files with user
 2. Creating new record about file
+
 2.1 Adding search index for files
 3. Adding owners, shares and tags to files
 
