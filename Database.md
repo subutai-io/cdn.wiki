@@ -2,7 +2,9 @@
 
 Gorjun uses [bolt](https://github.com/boltdb/bolt). [Bolt](https://godoc.org/github.com/boltdb/bolt) an embedded key/value database for Go. Bucket is table in bolt. 
 
-Gorjun database directory is /opt/gorjun/data/db/my.db. If it not exist it will created automatically. Before create directory opt/gorjun. /opt/gorjun/data/files - store all files of project.
+Gorjun database directory is /opt/gorjun/data/db/my.db. If it not exist it will created automatically. Before create directory opt/gorjun. 
+
+/opt/gorjun/data/files - store all files of project.
 
 
 
