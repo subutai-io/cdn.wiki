@@ -25,9 +25,9 @@ Connection timeout of database is 3 seconds.
 
 Gorjun puts all file information to DB and puts all files to /opt/gorjun/data/files.
 
-1. Associating files with user
-2. Creating new record about file and adding search index for files
-3. Adding owners, shares and tags to files
+1. Associate files with user
+2. Create new record about file and adding search index for files
+3. Add owners, shares and tags to files
 
 **Users**
 
