@@ -6,7 +6,7 @@ Gorjun database directory is /opt/gorjun/data/db/my.db. If it not exist it will 
 
 /opt/gorjun/data/files - store all files of project.
 
-
+Connection timeout of database is 3 seconds. 
 
 * **MyBucket** - store information about all files in Gorjun. _**Here key - is a file UUID.**_ 
 * **Users** - store all users registered in the system. **_Key is a username, the value is a bucket with_** multiple GPG-keys. 
