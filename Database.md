@@ -19,6 +19,14 @@ Gorjun database directory is /opt/gorjun/data/db/my.db. If it not exist it will 
 
 **Users**
 
+1. How create bucket to new user?
+
+`b := tx.Bucket(users).Bucket([]byte(user))`
+
+2. How put keys to user?
+
+`b := b.CreateBucketIfNotExists([]byte("keys"))`
+`b.Put(key, nil)`
 
 **Working with Tokens**
 
