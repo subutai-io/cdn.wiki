@@ -8,6 +8,8 @@ Gorjun database directory is /opt/gorjun/data/db/my.db. If it not exist it will 
 
 Connection timeout of database is 3 seconds. 
 
+Tool for DB administration - [Keylord](https://protonail.com/)
+
 * **MyBucket** - store information about all files in Gorjun. _**Here key - is a file UUID.**_ 
 * **Users** - store all users registered in the system. **_Key is a username, the value is a bucket with_** multiple GPG-keys. 
 * **SearchIndex** - store a search index for fast accessing artifacts. **_Key - filename, value - bucket with files UUIDs._** 
