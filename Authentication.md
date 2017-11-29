@@ -89,6 +89,8 @@ TOKEN=$(curl -k -s -Fmessage="`cat /tmp/filetosign.asc`" -Fuser=$USER "$URL/auth
 SIGNATURE=$(curl -k -s -Ffile=@/tmp/file.tgz -Ftoken=$TOKEN "$URL/raw/upload" | gpg --clearsign --no-tty)
 
 curl -k -s -Ftoken="$TOKEN" -Fsignature="$SIGNATURE" "$URL/auth/sign"
+New way upload
+curl -k -s -Ffile=@/tmp/file.tgz -H "token:$TOKEN" "$URL/raw/upload"
 ```
 
-curl -k -s -Ffile=@/tmp/file.tgz -H "token:$TOKEN" "$URL/raw/upload"
+
