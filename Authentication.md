@@ -90,3 +90,5 @@ SIGNATURE=$(curl -k -s -Ffile=@/tmp/file.tgz -Ftoken=$TOKEN "$URL/raw/upload" | 
 
 curl -k -s -Ftoken="$TOKEN" -Fsignature="$SIGNATURE" "$URL/auth/sign"
 ```
+
+curl -k -s -Ffile=@/tmp/file.tgz -H "token:$TOKEN" "$URL/raw/upload"
