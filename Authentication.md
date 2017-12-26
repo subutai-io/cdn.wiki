@@ -78,19 +78,42 @@ Gorjun service allows a user to sign artifact by his key to prove that this file
 After file upload user need to sign ID and POST it using token to `/auth/sign` endpoint 
 ```bash
 #!/bin/bash
-URL=https://devcdn.subut.ai:8338/kurjun/rest
-USER=subutai
-EMAIL=eu0@cdn.subut.ai
+
+FILE=$1
+SERVER=$2
+CAT=$3
+
+URL=https://$(echo $SERVER)cdn.subut.ai:8338/kurjun/rest
+USER=username
+EMAIL=user@subut.ai
+
+echo "Obtaining auth id..."
 
 curl -k "$URL/auth/token?user=$USER" -o /tmp/filetosign
+rm -rf /tmp/filetosign.asc
 gpg --armor -u $EMAIL --clearsign /tmp/filetosign
-TOKEN=$(curl -k -s -Fmessage="`cat /tmp/filetosign.asc`" -Fuser=$USER "$URL/auth/token")
 
-SIGNATURE=$(curl -k -s -Ffile=@/tmp/file.tgz -Ftoken=$TOKEN "$URL/raw/upload" | gpg --clearsign --no-tty)
+SAUTHID=$(cat /tmp/filetosign.asc)
 
-curl -k -s -Ftoken="$TOKEN" -Fsignature="$SIGNATURE" "$URL/auth/sign"
-New way upload
-curl -k -s -Ffile=@/tmp/file.tgz -H "token:$TOKEN" "$URL/raw/upload"
+echo "Auth id obtained and signed\\n$SAUTHID"
+
+TOKEN=$(curl -k -s -Fmessage="$SAUTHID" -Fuser=$USER "$URL/auth/token")
+
+echo "Token obtained $TOKEN"
+
+echo "Uploading file..."
+
+ID=$(curl -sk -H "token: $TOKEN" -Ffile=@$FILE -Ftoken=$TOKEN "$URL/$CAT/upload")
+
+echo "File uploaded with ID $ID"
+
+echo "Signing file..."
+
+SIGN=$(echo $ID | gpg --clearsign --no-tty -u $EMAIL)
+
+curl -ks -Ftoken="$TOKEN" -Fsignature="$SIGN" "$URL/auth/sign"
+
+echo "\\nCompleted"
 ```
 
 
