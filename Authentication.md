@@ -80,8 +80,6 @@ After file upload user need to sign ID and POST it using token to `/auth/sign` e
 ```bash
 #!/bin/bash
 
-#!/bin/bash
-
 FILE=$1
 SERVER=$2
 CATEGORY=$3
