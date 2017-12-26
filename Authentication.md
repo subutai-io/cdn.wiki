@@ -80,13 +80,15 @@ After file upload user need to sign ID and POST it using token to `/auth/sign` e
 ```bash
 #!/bin/bash
 
+#!/bin/bash
+
 FILE=$1
 SERVER=$2
-CAT=$3
+CATEGORY=$3
 
 URL=https://$(echo $SERVER)cdn.subut.ai:8338/kurjun/rest
-USER=username
-EMAIL=user@subut.ai
+USER=jenkins
+EMAIL=jenkins@subut.ai
 
 echo "Obtaining auth id..."
 
@@ -94,17 +96,17 @@ curl -k "$URL/auth/token?user=$USER" -o /tmp/filetosign
 rm -rf /tmp/filetosign.asc
 gpg --armor -u $EMAIL --clearsign /tmp/filetosign
 
-SAUTHID=$(cat /tmp/filetosign.asc)
+SIGNED_AUTH_ID=$(cat /tmp/filetosign.asc)
 
-echo "Auth id obtained and signed\\n$SAUTHID"
+echo "Auth id obtained and signed\\n$SIGNED_AUTH_ID"
 
-TOKEN=$(curl -k -s -Fmessage="$SAUTHID" -Fuser=$USER "$URL/auth/token")
+TOKEN=$(curl -k -s -Fmessage="$SIGNED_AUTH_ID" -Fuser=$USER "$URL/auth/token")
 
 echo "Token obtained $TOKEN"
 
 echo "Uploading file..."
 
-ID=$(curl -sk -H "token: $TOKEN" -Ffile=@$FILE -Ftoken=$TOKEN "$URL/$CAT/upload")
+ID=$(curl -sk -H "token: $TOKEN" -Ffile=@$FILE -Ftoken=$TOKEN "$URL/$CATEGORY/upload")
 
 echo "File uploaded with ID $ID"
 
