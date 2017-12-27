@@ -85,8 +85,8 @@ SERVER=$2
 CATEGORY=$3
 
 URL=https://$(echo $SERVER)cdn.subut.ai:8338/kurjun/rest
-USER=jenkins
-EMAIL=jenkins@subut.ai
+USER=username
+EMAIL=username@subut.ai
 
 echo "Obtaining auth id..."
 
