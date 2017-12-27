@@ -114,7 +114,7 @@ SIGN=$(echo $ID | gpg --clearsign --no-tty -u $EMAIL)
 
 curl -ks -Ftoken="$TOKEN" -Fsignature="$SIGN" "$URL/auth/sign"
 
-echo "\\nCompleted"
+echo -e "\\nCompleted"
 ```
 
 
