@@ -4,6 +4,7 @@
 * [[Nginx cache]]
 * [[Database]]
 * [[High level diagram of Gorjun architecture.]]
+* [[Cache invalidation feature]]
 
 **API**
 * [[v1]]
