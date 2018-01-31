@@ -1,3 +1,15 @@
+1)  Install nginx
+
+`sudo apt-get update`
+
+`sudo apt-get install nginx`
+
+`cd /etc/nginx/sites-enabled`
+
+`sudo nano cdn.conf`
+
+Put following settings to cdn.conf
+
 ```proxy_cache_path /var/snap/subutai/common/cache/nginx/templ/ levels=1:2 keys_zone=TEM:10m inactive=1w max_size=20g;
 proxy_cache_path /var/snap/subutai/common/cache/nginx/deb/ levels=1:2 keys_zone=APT:10m inactive=1w max_size=10g;
 proxy_cache_path /var/snap/subutai/common/cache/nginx/raw/ levels=1:2 keys_zone=RAW:10m inactive=1w max_size=10g;
