@@ -3,7 +3,6 @@ Obtain template info by name `../info?name=master`
 
 This REST has mandatory parameter `name`
 and optional parameters `owner` and `token`.
-
 So we have these combinations (*if optional parameter is missing or empty or invalid then it must be considered missing*): 
 1) name (e.g `/info?name=master`)
 2) name + owner (e.g. `/info?name=master&owner={owner}`)
