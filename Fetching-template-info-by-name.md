@@ -15,7 +15,8 @@ Search is done this way:
 3) needs special treatment:
 
    a) if token is valid (not empty, not missing, and gets authed successfully) then CDN must use token's user as    owner and search using template name and user as owner (thus it searches within the authed user's own templates).   
-   If it does not find there then it searches within verified templates
+   If it does not find there then it searches within verified templates.
+   If special flag `verified=true` provided then search is done only within verified templates regardless of token
 
    b) in case of invalid token it searches within verified templates
 4) the same as #2
