@@ -8,7 +8,8 @@ so we have these combinations (*if optional parameter is missing or empty or inv
 2) name + owner (e.g. `/info?name=master&owner={owner}`)
 3) name + token (e.g. `/info?name=master&token={token}`)
 4) name + owner + token (e.g. `/info?name=master&owner={owner}&token={token}`)
-and this logic that must be implemented :
+
+Search is done this way:
 1) CDN searches template only within verified templates (owner Jenkins/Subutai)
 2) CDN searchers template only within the specified owner's templates
 4) the same as #2
