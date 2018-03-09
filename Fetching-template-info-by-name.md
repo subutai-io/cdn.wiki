@@ -11,7 +11,7 @@ So we have these combinations (*if optional parameter is missing or empty or inv
 
 Search is done this way:
 1) CDN searches template only within verified templates (owner Jenkins/Subutai)
-2) CDN searches template only within the specified owner's templates (owner's private templates or templates shared with him)
+2) CDN searches template only within the specified owner's templates (specified owner's public templates)
 3) needs special treatment:
 
    a) if token is valid (not empty, not missing, and gets authed successfully) then CDN must use token's user as    owner and search using template name and user as owner (thus it searches within the authed user's own templates or templates shared with him).   
