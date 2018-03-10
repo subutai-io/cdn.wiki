@@ -1,9 +1,9 @@
 ## GPG-keys
 Gorjun service is using GPG-keys for user authorization.
 
-You can get user public keys using the following endpoint: https://cdn.subut.ai:8338/kurjun/rest/auth/keys?user=Hub
+You can get user public keys using the following endpoint: https://cdn.subutai.io:8338/kurjun/rest/auth/keys?user=Hub
 
-Unfortunately, our external systems like Hub does not allow user to register several keys, and the following endpoint still in use: https://cdn.subut.ai:8338/kurjun/rest/auth/key?user=Hub
+Unfortunately, our external systems like Hub does not allow user to register several keys, and the following endpoint still in use: https://cdn.subutai.io:8338/kurjun/rest/auth/key?user=Hub
 
 ## Registration 
 Only Subutai Hub has the ability to register a new user on the production Gorjun.
@@ -59,7 +59,7 @@ To get a token user need to perform the following steps:
 
 ```bash
 #!/bin/bash
-URL=https://cdn.subut.ai:8338/kurjun/rest
+URL=https://cdn.subutai.io:8338/kurjun/rest
 USER=username
 EMAIL=user@subut.ai
 
@@ -70,7 +70,7 @@ curl -k -s -Fmessage="`cat /tmp/filetosign.asc`" -Fuser=$USER "$URL/auth/token"
 
 Token has a limited TTL, it's limited to 1 hour. To validate if the token still valid the following URL can be used: 
 
-https://cdn.subut.ai:8338/kurjun/rest/auth/validate?token=e4ae1c7c2c95c9c9284b72ee682b4295e90d6d63ff40215fb1ac123b72a12397
+https://cdn.subutai.io:8338/kurjun/rest/auth/validate?token=e4ae1c7c2c95c9c9284b72ee682b4295e90d6d63ff40215fb1ac123b72a12397
 
 ## Signature
 Gorjun service allows a user to sign artifact by his key to prove that this file was uploaded by a valid user. 
@@ -84,7 +84,7 @@ FILE=$1
 SERVER=$2
 CATEGORY=$3
 
-URL=https://$(echo $SERVER)cdn.subut.ai:8338/kurjun/rest
+URL=https://$(echo $SERVER)cdn.subutai.io:8338/kurjun/rest
 USER=username
 EMAIL=username@subut.ai
 

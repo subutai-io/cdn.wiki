@@ -177,7 +177,7 @@ server {
     }
 ```
 Three variables in config above should be replaced before using it: 
-- _cdn domain_ - `cdn.subut.ai` for production cache, `mastercdn.subut.ai` for stage and `devcdn.subut.ai` for dev. To deploy more than one environment on single nginx instance, only one config should include _proxy_cache_ section on the top of file, others must be copied without it. 
+- _cdn domain_ - `cdn.subutai.io` for production cache, `mastercdn.subutai.io` for stage and `devcdn.subutai.io` for dev. To deploy more than one environment on single nginx instance, only one config should include _proxy_cache_ section on the top of file, others must be copied without it. 
 - _public certificate_ - *.subut.ai SSL certificate
 - _certificate private key_ - public certificate's secret key 
 

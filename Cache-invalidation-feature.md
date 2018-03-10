@@ -9,7 +9,7 @@ This the configuration to enables cache invalidation feature in the NGINX cache 
 
 Cache node is "empty", download artifact pulls from main server, so it saves in cache node.  
 
-`wget https://devcdn.subut.ai:8338/kurjun/rest/template/download?name=abdysamat-apache-subutai-template_4.0.0_amd64.tar.gz`
+`wget https://devcdn.subutai.io:8338/kurjun/rest/template/download?name=abdysamat-apache-subutai-template_4.0.0_amd64.tar.gz`
 
 
 **Second download**
@@ -17,14 +17,14 @@ Cache node is "empty", download artifact pulls from main server, so it saves in 
 It pulls from cache node.
 
 
-`wget https://devcdn.subut.ai:8338/kurjun/rest/template/download?name=abdysamat-apache-subutai-template_4.0.0_amd64.tar.gz`
+`wget https://devcdn.subutai.io:8338/kurjun/rest/template/download?name=abdysamat-apache-subutai-template_4.0.0_amd64.tar.gz`
 
 **Third download**
 
 For third download we want that it pulls from main server, not in cache node. That can be done with additional header. So we invalidate cache with this request.
 
 
-`wget -d --header="secret-header:true" https://devcdn.subut.ai:8338/kurjun/rest/template/download?name=abdysamat-apache-subutai-template_4.0.0_amd64.tar.gz`
+`wget -d --header="secret-header:true" https://devcdn.subutai.io:8338/kurjun/rest/template/download?name=abdysamat-apache-subutai-template_4.0.0_amd64.tar.gz`
 
 
 
