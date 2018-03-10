@@ -3,10 +3,10 @@ Gorjun service is using GPG-keys for user authorization.
 
 You can get user public keys using the following endpoint: https://cdn.subutai.io:8338/kurjun/rest/auth/keys?user=Hub
 
-Unfortunately, our external systems like Hub does not allow user to register several keys, and the following endpoint still in use: https://cdn.subutai.io:8338/kurjun/rest/auth/key?user=Hub
+Unfortunately, our external systems like Bazaar does not allow user to register several keys, and the following endpoint still in use: https://cdn.subutai.io:8338/kurjun/rest/auth/key?user=Hub
 
 ## Registration 
-Only Subutai Hub has the ability to register a new user on the production Gorjun.
+Only Subutai Bazaar has the ability to register a new user on the production Gorjun.
 
 It sends to the Gorjun signed request with username and public key. Gorjun verifies this request and register user. 
 
