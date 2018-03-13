@@ -20,3 +20,5 @@ Search is done this way:
 
    b) in case of invalid token it searches within verified templates
 4) the same as #2
+
+Note: if `version` parameter is passed, it is used to further filter the result set by the supplied version.
