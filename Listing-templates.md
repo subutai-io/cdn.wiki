@@ -13,7 +13,7 @@ Listing is performed in this way:
 2. Lists all public templates of all users + private templates of the token holder + the templates shared with her
 3. Lists all public templates of the specified user + private templates of the token holder + the templates shared with her
 
-**Result set must contain only unique templates and not allow duplicates**. That means if a template fits several criteria based on the passed parameter, it must be included into the result set only once.
+**Result set must contain only unique templates and not allow duplicates**. That means if a template fits several criteria based on the passed parameters, it must be included into the result set only once.
 
 
 Note: if `version` parameter is passed, it is used to further filter the result set by the supplied version.
