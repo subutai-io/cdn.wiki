@@ -1,4 +1,4 @@
-# WTF ?
+# WTF is this ?
 
 Gorjun's database is described (partially) [here](https://github.com/subutai-io/cdn/wiki/Database).
 
