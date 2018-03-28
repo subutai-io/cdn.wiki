@@ -10,8 +10,8 @@ We have the following combinations:
 Listing is performed in this way:
 
 1. Lists all public templates of the specified owner
-2. Lists all public templates of all users + private templates of the token holder + the templates shared with her
-3. Lists all public templates of the specified user + private templates of the token holder + the templates shared with her
+2. Lists all public templates of all users + private templates of the token holder + the templates shared with the token holder
+3. Lists all public templates of the specified user + private templates of the token holder + the templates shared with the token holder
 
 **Result set must contain only unique templates and not allow duplicates**. That means if a template fits several criteria based on the passed parameters, it must be included into the result set only once.
 
