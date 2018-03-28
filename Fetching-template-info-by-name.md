@@ -1,4 +1,4 @@
-Obtain template info by name `../info?name=master`
+Obtain template info by name `../info?name=master` (Note: 1 template info at most must be returned by this endpoint)
 
 
 This REST has mandatory parameter `name`
