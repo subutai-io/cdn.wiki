@@ -88,6 +88,8 @@ URL=https://$(echo $SERVER)cdn.subutai.io:8338/kurjun/rest
 USER=username
 EMAIL=username@subut.ai
 
+if [ ! -f "${FILE}" ]; then echo "Oops - ${FILE} does not exist" ; exit 1; fi
+
 echo "Obtaining auth id..."
 
 curl -k "$URL/auth/token?user=$USER" -o /tmp/filetosign
@@ -103,8 +105,6 @@ TOKEN=$(curl -k -s -Fmessage="$SIGNED_AUTH_ID" -Fuser=$USER "$URL/auth/token")
 echo "Token obtained $TOKEN"
 
 echo "Uploading file..."
-
-if [ ! -f "${FILE}" ]; then echo "Oops - ${FILE} does not exist" ; exit 1; fi
 
 ID=$(curl -sk -H "token: $TOKEN" -Ffile=@$FILE -Ftoken=$TOKEN "$URL/$CATEGORY/upload")
 
