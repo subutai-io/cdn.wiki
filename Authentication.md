@@ -104,6 +104,8 @@ echo "Token obtained $TOKEN"
 
 echo "Uploading file..."
 
+if [ ! -f "${FILE}" ]; then echo "Oops - ${FILE} does not exist" ; exit 1; fi
+
 ID=$(curl -sk -H "token: $TOKEN" -Ffile=@$FILE -Ftoken=$TOKEN "$URL/$CATEGORY/upload")
 
 echo "File uploaded with ID $ID"
