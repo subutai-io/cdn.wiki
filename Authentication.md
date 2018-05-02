@@ -75,7 +75,7 @@ https://cdn.subutai.io:8338/kurjun/rest/auth/validate?token=e4ae1c7c2c95c9c9284b
 ## Signature
 Gorjun service allows a user to sign artifact by his key to prove that this file was uploaded by a valid user. 
 
-After file upload user need to sign ID and POST it using token to `/auth/sign` endpoint 
+After file upload user need to sign ID and POST it using token to `/auth/sign` endpoint.
 
 ```bash
 #!/bin/bash
@@ -119,4 +119,4 @@ curl -ks -Ftoken="$TOKEN" -Fsignature="$SIGN" "$URL/auth/sign"
 echo -e "\\nCompleted"
 ```
 
-
+You
