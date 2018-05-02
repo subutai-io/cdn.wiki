@@ -133,7 +133,7 @@ echo -e "\\nCompleted"
 With this script you can upload files either to ```rest/raw``` or to ```rest/template```:
 
 1. Uploading file ```someFile.smth``` to ```raw```: ```sudo ./testUploadScript.sh someFile.smth "" raw```.
-2. To upload file in ```rest/templates ``` you need to have a template. You can download sample (any) template from https://bazaar.subutai.io/ - click on your profile in upper-right corner -> CDN -> download any template. The ```config``` file inside the template ```.tar.gz``` archive must follow a specific format:
+2. To upload file in ```rest/templates ``` you need to have a template. You can download sample (any) template from https://bazaar.subutai.io/ - click on your profile in upper-right corner -> CDN -> download any template. In the ```config``` file that is inside the template archive ```.tar.gz``` all ```.owner``` files and paths must be Hub instead:
 
 ```
 lxc.arch = amd64
