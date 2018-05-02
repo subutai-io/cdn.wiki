@@ -41,4 +41,4 @@ Then run the script by typing: `./registration.sh` (make sure that your CDN serv
 
 4. Check in the logs of server that you have registered on it. 
 
-You are all set now. 
+You are all set now. For the next steps follow the aforementioned link: https://github.com/subutai-io/cdn/wiki/Authentication#token.
