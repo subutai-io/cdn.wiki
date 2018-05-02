@@ -2,9 +2,9 @@
 
 Gorjun service is using GPG-keys for user authorization.
 
-You can get user public keys using the following endpoint: http://localhost:8080/kurjun/rest/auth/keys?user=Hub
+You can get user public keys using the following endpoint: https://cdn.subutai.io:8338/kurjun/rest/auth/keys?user=Hub
 
-Unfortunately, our external systems like Bazaar do not allow the user to register several GPG keys, and the following endpoint still in use: http://localhost:8080/kurjun/rest/auth/keys?user=Hub
+Unfortunately, our external systems like Bazaar do not allow the user to register several GPG keys, and the following endpoint still in use: https://cdn.subutai.io:8338/kurjun/rest/auth/keys?user=Hub
 
 ## Registration
 Only Subutai Bazaar has the ability to register a new user on Gorjun.
@@ -131,7 +131,7 @@ echo -e "\\nCompleted"
 With this script you can upload files either to ```rest/raw``` or to ```rest/template```:
 
 1. Uploading file ```someFile.smth``` to ```raw```: ```sudo ./testUploadScript.sh someFile.smth "" raw```.
-2. To upload file in ```rest/templates ``` you need to have a template. You can download sample (any) template from https://bazaar.subutai.io/ - click on your profile in upper-right corner -> CDN -> download any template. The ```config``` file inside the template archive must follow a specific format:
+2. To upload file in ```rest/templates ``` you need to have a template. You can download sample (any) template from https://bazaar.subutai.io/ - click on your profile in upper-right corner -> CDN -> download any template. The ```config``` file inside the template ```.tar.gz``` archive must follow a specific format:
 
 ```
 lxc.arch = amd64
