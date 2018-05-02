@@ -32,7 +32,7 @@ In order to establish and test your connection with CDN, follow these steps:
 1. Generate your own GPG key if you don't have one
 
 2. Create new file `registration.sh` and fill it with the script from the following link: https://github.com/subutai-io/cdn/wiki/Authentication#registration
-and substitute KEY with your _public_ GPG key (KEY=”your public key”).
+and substitute KEY with your public GPG key (KEY=”your public key”).
 
 3. Run your bash script
 
