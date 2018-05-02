@@ -60,7 +60,7 @@ To get a token user need to perform the following steps:
 2) Sign it using GPG key;
 3) POST a signed message to the Gorjun server.
 
-For testing purposes use the script below.
+For testing purposes use the script below. **Note:** instead of naming your user "Hub" you can name it as you want, but you will have to change every "Hub" occurrence to your username.
 
 ```bash
 #!/bin/bash
@@ -131,7 +131,7 @@ echo -e "\\nCompleted"
 With this script you can upload files either to ```rest/raw``` or to ```rest/template```:
 
 1. Uploading file ```someFile.smth``` to ```raw```: ```sudo ./testUploadScript.sh someFile.smth "" raw```.
-2. To upload file in ```rest/templates ``` you need to compress it to ```.tar.gz``` archive with ```config``` file included. The ```config``` file must follow a specific format:
+2. To upload file in ```rest/templates ``` you need to have a template. You can download sample (any) template from https://bazaar.subutai.io/ - click on your profile in upper-right corner -> CDN -> download any template. The ```config``` file inside the template archive must follow a specific format:
 
 ```
 lxc.arch = amd64
