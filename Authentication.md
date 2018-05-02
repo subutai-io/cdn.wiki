@@ -1,20 +1,22 @@
-## GPG-keys
+## GPG Keys
+
 Gorjun service is using GPG-keys for user authorization.
 
 You can get user public keys using the following endpoint: https://cdn.subutai.io:8338/kurjun/rest/auth/keys?user=Hub
 
-Unfortunately, our external systems like Bazaar does not allow user to register several keys, and the following endpoint still in use: https://cdn.subutai.io:8338/kurjun/rest/auth/key?user=Hub
+Unfortunately, our external systems like Bazaar do not allow the user to register several GPG keys, and the following endpoint still in use: https://cdn.subutai.io:8338/kurjun/rest/auth/key?user=Hub
 
-## Registration 
-Only Subutai Bazaar has the ability to register a new user on the production Gorjun.
+## Registration
+Only Subutai Bazaar has the ability to register a new user on Gorjun.
 
-It sends to the Gorjun signed request with username and public key. Gorjun verifies this request and register user. 
+Bazaar sends the signed request with username and public key to Gorjun. Gorjun verifies this request and registers the user. 
 
-But for test purposes, local user registration allowed too: 
+For test purposes use the script below.
+ 
 ```bash
 #!/bin/bash
 
-URL=http://127.0.0.1:8080
+URL=http://localhost:8080
 NAME=Hub
 
 KEY="-----BEGIN PGP PUBLIC KEY BLOCK-----
@@ -53,29 +55,36 @@ curl -s -k -Fname="$NAME" -Fkey="$KEY" "$URL/kurjun/rest/auth/register"
 ## Token
 
 To get a token user need to perform the following steps:
+
 1) GET the authid from the Gorjun server;
-2) Sign it using GPG-key; 
+2) Sign it using GPG key;
 3) POST a signed message to the Gorjun server.
+
+For test purposes use the script below.
 
 ```bash
 #!/bin/bash
-URL=https://cdn.subutai.io:8338/kurjun/rest
-USER=username
-EMAIL=user@subut.ai
+URL=http://localhost:8080/kurjun/rest
+USER=Hub
+EMAIL=yourGPGKey@ema.il
 
 curl -k "$URL/auth/token?user=$USER" -o /tmp/filetosign
 gpg --armor -u $EMAIL --clearsign /tmp/filetosign
 curl -k -s -Fmessage="`cat /tmp/filetosign.asc`" -Fuser=$USER "$URL/auth/token"
 ```
 
-Token has a limited TTL, it's limited to 1 hour. To validate if the token still valid the following URL can be used: 
+Token has a limited TTL, it's limited to 1 day. To validate if the token still valid the following URL can be used: 
 
-https://cdn.subutai.io:8338/kurjun/rest/auth/validate?token=e4ae1c7c2c95c9c9284b72ee682b4295e90d6d63ff40215fb1ac123b72a12397
+http://localhost:8080/kurjun/rest/auth/validate?token=e4ae1c7c2c95c9c9284b72ee682b4295e90d6d63ff40215fb1ac123b72a12397
+
+(substitute token= with your own token)
 
 ## Signature
 Gorjun service allows a user to sign artifact by his key to prove that this file was uploaded by a valid user. 
 
-After file upload user need to sign ID and POST it using token to `/auth/sign` endpoint.
+After uploading of file, user needs to sign ID and POST it using token to `/auth/sign` endpoint.
+
+For test purposes use the script below.
 
 ```bash
 #!/bin/bash
@@ -86,9 +95,9 @@ CATEGORY=$3
 
 if [ ! -f "${FILE}" ]; then echo "Oops - ${FILE} does not exist" ; exit 1; fi
 
-URL=https://$(echo $SERVER)cdn.subutai.io:8338/kurjun/rest
-USER=username
-EMAIL=username@subut.ai
+URL=http://localhost:8080/kurjun/rest
+USER=Hub
+EMAIL=yourGPGKey@ema.il
 
 echo "Obtaining auth id..."
 
@@ -119,4 +128,26 @@ curl -ks -Ftoken="$TOKEN" -Fsignature="$SIGN" "$URL/auth/sign"
 echo -e "\\nCompleted"
 ```
 
-You
+With this script you can upload files either to ```rest/raw``` or to ```rest/template```:
+
+1. Uploading file ```someFile.smth``` to ```raw```: ```sudo ./testUploadScript.sh someFile.smth "" raw```.
+2. To upload file in ```rest/templates ``` you need to compress it to ```.tar.gz``` archive with ```config``` file included. The ```config``` file must follow a specific format:
+
+```
+lxc.arch = amd64
+lxc.utsname = debian-stretch
+lxc.rootfs.backend=zfs
+subutai.template = debian-stretch
+subutai.template.owner = Hub
+subutai.template.version = 0.4.1
+subutai.parent = debian-stretch
+subutai.parent.owner = Hub
+subutai.parent.version = 0.4.1
+lxc.mount.entry=/var/lib/subutai/lxc/debian-stretch:Hub:0.4.1/var var none bind,rw 0 0
+lxc.mount.entry=/var/lib/subutai/lxc/debian-stretch:Hub:0.4.1/opt opt none bind,rw 0 0
+lxc.mount.entry=/var/lib/subutai/lxc/debian-stretch:Hub:0.4.1/home home none bind,rw 0 0
+lxc.rootfs=/var/lib/subutai/lxc/debian-stretch:Hub:0.4.1/rootfs
+lxc.network.type = veth
+lxc.network.script.up = /usr/sbin/subutai-create-interface
+lxc.include = /usr/share/lxc/config/debian.common.conf
+```
