@@ -1,6 +1,6 @@
 ## GPG Keys
 
-Gorjun service is using GPG-keys for user authorization.
+Gorjun service is using GPG keys for user authorization.
 
 You can get user public keys using the following endpoint: https://cdn.subutai.io:8338/kurjun/rest/auth/keys?user=Hub
 
