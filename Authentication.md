@@ -11,7 +11,7 @@ Only Subutai Bazaar has the ability to register a new user on Gorjun.
 
 Bazaar sends the signed request with username and public key to Gorjun. Gorjun verifies this request and registers the user. 
 
-For testing purposes use the script below.
+For testing purposes use the script below. **Note:** instead of naming your user "Hub" you can name it as you want, but you will have to change every "Hub" occurrence to your username.
  
 ```bash
 #!/bin/bash
@@ -60,7 +60,7 @@ To get a token user need to perform the following steps:
 2) Sign it using GPG key;
 3) POST a signed message to the Gorjun server.
 
-For testing purposes use the script below. **Note:** instead of naming your user "Hub" you can name it as you want, but you will have to change every "Hub" occurrence to your username.
+For testing purposes use the script below. 
 
 ```bash
 #!/bin/bash
