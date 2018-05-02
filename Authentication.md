@@ -2,16 +2,16 @@
 
 Gorjun service is using GPG-keys for user authorization.
 
-You can get user public keys using the following endpoint: https://cdn.subutai.io:8338/kurjun/rest/auth/keys?user=Hub
+You can get user public keys using the following endpoint: http://localhost:8080/kurjun/rest/auth/keys?user=Hub
 
-Unfortunately, our external systems like Bazaar do not allow the user to register several GPG keys, and the following endpoint still in use: https://cdn.subutai.io:8338/kurjun/rest/auth/key?user=Hub
+Unfortunately, our external systems like Bazaar do not allow the user to register several GPG keys, and the following endpoint still in use: http://localhost:8080/kurjun/rest/auth/keys?user=Hub
 
 ## Registration
 Only Subutai Bazaar has the ability to register a new user on Gorjun.
 
 Bazaar sends the signed request with username and public key to Gorjun. Gorjun verifies this request and registers the user. 
 
-For test purposes use the script below.
+For testing purposes use the script below.
  
 ```bash
 #!/bin/bash
@@ -60,7 +60,7 @@ To get a token user need to perform the following steps:
 2) Sign it using GPG key;
 3) POST a signed message to the Gorjun server.
 
-For test purposes use the script below.
+For testing purposes use the script below.
 
 ```bash
 #!/bin/bash
@@ -82,9 +82,9 @@ http://localhost:8080/kurjun/rest/auth/validate?token=e4ae1c7c2c95c9c9284b72ee68
 ## Signature
 Gorjun service allows a user to sign artifact by his key to prove that this file was uploaded by a valid user. 
 
-After uploading of file, user needs to sign ID and POST it using token to `/auth/sign` endpoint.
+After uploading a file, the user needs to sign ID and POST it using token to `/auth/sign` endpoint.
 
-For test purposes use the script below.
+For testing purposes use the script below.
 
 ```bash
 #!/bin/bash
