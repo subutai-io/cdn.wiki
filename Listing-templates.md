@@ -1,6 +1,6 @@
-List templates `../list`
+List templates `../list` 
 
-This REST is used to list templates. It has optional parameters that are used to filter the result set.
+This REST is used to list templates (empty array **[]** must be returned if no matching templates found ). It has optional parameters that are used to filter the result set.
 We have the following combinations:
 
 1. `../list`
