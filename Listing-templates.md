@@ -18,4 +18,4 @@ Listing is performed in this way:
 **Result set must contain only unique templates and not allow duplicates**. That means if a template fits several criteria based on the passed parameters, it must be included into the result set only once.
 
 
-Note: if `name` or `version` parameter is passed, it is used to further filter the result set by the supplied version.
+Note: if `name` or `version` parameter is passed, it is used to further filter the result set by the supplied name/version.
