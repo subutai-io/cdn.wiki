@@ -22,3 +22,6 @@ Search is done this way:
 4) the same as #2 (if token is valid then searches also among private/shared templates of the specified owner, token must belong to the specified owner)
 
 Note: if `version` parameter is passed, it is used to further filter the searched set by the supplied version.
+Note about fetching templates by ID:
+When template is fetched by ID, it is searched within all public templates.
+If token is specified, then search is done within all accessible templates: all public templates + the token holder's private templates + templates shared with the token holder
