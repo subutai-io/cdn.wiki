@@ -19,7 +19,7 @@ Search is done this way:
    If special flag `verified=true` provided then search is done only within verified templates regardless of token
 
    b) in case of invalid token it searches within verified templates
-4) the same as #2 (if token is valid then searches also among private/shared templates of the specified owner, token must belong to the specified owner)
+4) the same as #2 (if token is valid then searches also among private templates of the specified owner that are shared with the token holder, if owner == token holder then searches among private template of the token handler)
 
 **Note**: if `version` parameter is passed, it is used to further filter the searched set by the supplied version.
 
