@@ -179,12 +179,12 @@ server {
 Three variables in config above should be replaced before using it: 
 - _cdn domain_ - `cdn.subutai.io` for production cache, `mastercdn.subutai.io` for stage and `devcdn.subutai.io` for dev. To deploy more than one environment on single nginx instance, only one config should include _proxy_cache_ section on the top of file, others must be copied without it. 
 
--_public certificate_ - *.subut.ai SSL certificate
+- _public certificate_ - *.subut.ai SSL certificate
 - _certificate private key_ - public certificate's secret key
 Must have an SSL certificate. It can be bought or generated. `public certificate` and `certificate private key` should be kept in path `/etc/ssl/certs/` like : `/etc/ssl/certs/certificateName.cert` and `/etc/ssl/certs/keyName.key`
 
 Directory `/var/cache/nginx/cdn` must be created before starting nginx.
-Then you should run `systemctl restart nginx` to restart nginx server.
+Then run `systemctl restart nginx` to restart nginx server.
 
 After new configuration applied and ports 8080, 8338 starts to be listened by nginx, local DNS must be configured to return nginx server IP as _cdn domain_ address. If it's not possible to configure DNS, adding custom entry into `/etc/hosts` file on RH may help. 
 
