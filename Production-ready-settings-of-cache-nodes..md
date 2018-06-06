@@ -1,4 +1,4 @@
-1) Install nginx
+Install nginx
 
 `sudo apt-get update`
 
