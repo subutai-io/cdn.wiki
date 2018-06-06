@@ -182,7 +182,7 @@ Three variables in config above should be replaced before using it:
 - _public certificate_ - *.subut.ai SSL certificate
 - _certificate private key_ - public certificate's secret key
 
-Must have an SSL certificate. It can be bought or generated. `public certificate` and `certificate private key` should be kept in path `/etc/ssl/certs/` like : `/etc/ssl/certs/certificateName.cert` and `/etc/ssl/certs/keyName.key`
+Must have an SSL certificate. It can be bought or generated. `public certificate` and `certificate private key` should kept in path `/etc/ssl/certs/` like : `/etc/ssl/certs/certificateName.cert` and `/etc/ssl/certs/keyName.key`
 
 Directory `/var/cache/nginx/cdn` must be created before starting nginx.
 Then run `systemctl restart nginx` to restart nginx server.
