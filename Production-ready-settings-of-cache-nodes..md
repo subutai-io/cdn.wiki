@@ -1,4 +1,4 @@
-1)  Install nginx
+1) Install nginx
 
 `sudo apt-get update`
 
@@ -8,5 +8,5 @@
 
 `sudo nano cdn.conf`
 
-Put this [settings](https://raw.githubusercontent.com/emli/production-ready-cache-node-settings/master/cdn.conf) to cdn.conf
+Then please follow the instructions from [here](https://github.com/subutai-io/cdn/wiki/Nginx-cache) to finish the configuration of cache node.
 
