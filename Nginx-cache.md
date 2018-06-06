@@ -182,13 +182,13 @@ Three variables in config above should be replaced before using it:
 - _public certificate_ - *.subut.ai SSL certificate
 - _certificate private key_ - public certificate's secret key
 
-Must have an SSL certificate. It can be bought or generated. `public certificate` and `certificate private key` should kept in path `/etc/ssl/certs/` like : `/etc/ssl/certs/certificateName.cert` and `/etc/ssl/certs/keyName.key`
+Must have an SSL certificate. It can be bought or generated. `public certificate` and `certificate private key` should be kept in path `/etc/ssl/certs/` like : `/etc/ssl/certs/certificateName.cert` and `/etc/ssl/certs/keyName.key`
 
 Directory `/var/cache/nginx/cdn` must be created before starting nginx.
-Then run `systemctl restart nginx` to restart nginx server.
+Then, run `systemctl restart nginx` to restart nginx server.
 
-After new configuration applied and ports 8080, 8338 starts to be listened by nginx, local DNS must be configured to return nginx server IP as _cdn domain_ address. If it's not possible to configure DNS, adding custom entry into `/etc/hosts` file on RH may help. 
+After new configuration applied and ports 8080, 8338 start to be listened by nginx, local DNS must be configured to return nginx server IP as _cdn domain_ address. If it's not possible to configure DNS, add custom entry into `/etc/hosts` file on RH may help. 
 
-Now you can make requests to REST API of your own CDN cache node by link `https://{your_own_ip_address}:8338/kurjun/rest/..`
+Now you can make requests to REST API of your own CDN cache node by link: `https://{your_own_ip_address}:8338/kurjun/rest/..`
 
-When steps above are complete, gorjun cache is ready to use but it is "empty". On the first `subutai import` execution, template will be synced into the cache node and all following requests of this file will be served by cache node. 
+When steps above are completed, gorjun cache is ready to use but it is "empty". On the first `subutai import` execution, template will be synced into the cache node and all following requests of this file will be served by cache node. 
