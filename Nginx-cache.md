@@ -4,7 +4,7 @@ Sometimes it might be useful to have gorjun's cache server located near by Subut
 proxy_cache_path /var/cache/nginx/cdn/templ/ levels=1:2 keys_zone=TEM:10m inactive=1w max_size=20g;
 proxy_cache_path /var/cache/nginx/cdn/deb/ levels=1:2 keys_zone=APT:10m inactive=1w max_size=10g;
 proxy_cache_path /var/cache/nginx/cdn/raw/ levels=1:2 keys_zone=RAW:10m inactive=1w max_size=10g;
-proxy_cache_path /var/snap/subutai/common/cache/nginx/qry/ levels=1:2 keys_zone=QRY:10m inactive=1w max_size=1g;
+proxy_cache_path /var/cache/nginx/cdn/qry/ levels=1:2 keys_zone=QRY:10m inactive=1w max_size=1g;
 proxy_cache_use_stale error timeout updating http_500 http_502 http_503 http_504;
 proxy_cache_lock                on;
 proxy_cache_lock_age            20m;
