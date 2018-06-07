@@ -184,7 +184,7 @@ Three variables in config above should be replaced before using it:
 
 Must have an SSL certificate. It can be bought or generated. `public certificate` and `certificate private key` should be kept in path `/etc/ssl/certs/` like : `/etc/ssl/certs/certificateName.cert` and `/etc/ssl/certs/keyName.key`
 
-Directory `/var/cache/nginx/cdn` must be created before starting nginx.
+Directory `/var/snap/subutai/common/cache/nginx/templ/` must be created before starting nginx. Run command `sudo mkdir -p /var/snap/subutai/common/cache/nginx/templ/` to create directory.
 Then, run `systemctl restart nginx` to restart nginx server.
 
 After new configuration applied and ports 8080, 8338 start to be listened by nginx, local DNS must be configured to return nginx server IP as _cdn domain_ address. If it's not possible to configure DNS, add custom entry into `/etc/hosts` file on RH may help. 
